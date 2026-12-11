@@ -9,6 +9,7 @@ type ChatModel string
 type ImageModel string
 
 const (
+	CHAT_MODEL_ERGO         ChatModel = "ergo"
 	CHAT_MODEL_SONNET       ChatModel = "sonnet"
 	CHAT_MODEL_OPUS         ChatModel = "opus"
 	CHAT_MODEL_FABLE        ChatModel = "fable"
@@ -111,6 +112,16 @@ var allModelConfigs = []ModelConfig{
 		ProviderModelID: "us.anthropic.claude-fable-5",
 		Aliases:         []string{string(CHAT_MODEL_FABLE)},
 		ErrorMessage:    "Fable model is not available - Bedrock not configured",
+	},
+
+	// Amazon Ergo (open-weight; US cross-region inference profile, no in-region inference)
+	{
+		ChatModel:       CHAT_MODEL_ERGO,
+		Type:            ModelTypeChat,
+		Provider:        ProviderBedrock,
+		ProviderModelID: "us.amazon.ergo-1.0",
+		Aliases:         []string{string(CHAT_MODEL_ERGO)},
+		ErrorMessage:    "Ergo model is not available - Bedrock not configured",
 	},
 
 	// Amazon Nova

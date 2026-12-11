@@ -452,3 +452,27 @@ func TestPurgeIntent(t *testing.T) {
 	)
 	assert.False(t, resp.Body.ShouldEndSession)
 }
+
+func TestModelIntentErgo(t *testing.T) {
+	chatmodels.RegisterAvailableClients(false)
+
+	mockChatGptService := &chatmodels.MockClient{}
+	h := NewHandler(logger, mockChatGptService, nil, nil, 0, chatmodels.CHAT_MODEL_SONNET, "", nil, nil, nil)
+
+	req := alexa.Request{
+		Body: alexa.ReqBody{
+			Intent: alexa.Intent{
+				Name: alexa.ModelIntent,
+				Slots: map[string]alexa.Slot{
+					"chatModel": {Name: "chatModel", Value: "ergo"},
+				},
+			},
+			Type: alexa.IntentRequestType,
+		},
+	}
+
+	resp, err := h.Invoke(context.Background(), req)
+	assert.NoError(t, err)
+	assert.EqualValues(t, "ok", resp.Body.OutputSpeech.Text)
+	assert.EqualValues(t, chatmodels.CHAT_MODEL_ERGO, h.Model)
+}

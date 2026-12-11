@@ -22,7 +22,7 @@ func InitializeResources() *chatmodels.Resources {
 
 // GetDefaultChatModel returns the default chat model.
 func GetDefaultChatModel() chatmodels.ChatModel {
-	return chatmodels.CHAT_MODEL_SONNET
+	return chatmodels.CHAT_MODEL_ERGO
 }
 
 // GetDefaultImageModel returns the default image model.

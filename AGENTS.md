@@ -12,7 +12,7 @@ This is an Alexa skill backend that uses **AWS Bedrock** and **Cloudflare Worker
 - **SQS Request Processor** (`cmd/sqs/main.go`): Processes queued requests using AI providers
 - **Queue-based Architecture**: Uses SQS for asynchronous processing to handle Alexa's timeout
 - **Three-Provider Design**: Models go through three clients in `internal/dom/chatmodels/`
-  - `BedrockApiClient` — Converse API for Codex and Nova models
+  - `BedrockApiClient` — Converse API for Ergo (default), Codex and Nova models
   - `MantleApiClient` — OpenAI-compatible Responses API (bedrock-mantle endpoint) for Grok and GPT models; holds one SigV4-signed client per region (Grok: `us-west-2`, GPT-5.5: `us-east-1`)
   - `CloudflareApiClient` — OpenAI-compatible Chat Completions API for Llama, Gemma, and Kimi; direct HTTP for Flux image generation; only initialised when `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_KEY` env vars are set
 

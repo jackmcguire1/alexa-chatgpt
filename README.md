@@ -1,6 +1,6 @@
 # Alexa-ChatGPT
 
-> 🎤 A production-ready serverless Alexa skill backend powered by **AWS Bedrock** and **Cloudflare Workers AI**, giving you access to Claude, Nova, Grok, GPT, Llama, Gemma, Kimi, and Flux models through your Alexa device.
+> 🎤 A production-ready serverless Alexa skill backend powered by **AWS Bedrock** and **Cloudflare Workers AI**, giving you access to Ergo, Claude, Nova, Grok, GPT, Llama, Gemma, Kimi, and Flux models through your Alexa device.
 
 [git]: https://git-scm.com/
 [golang]: https://golang.org/
@@ -17,8 +17,8 @@
 
 ## 🌟 Key Features
 
-- **Multi-Provider**: AWS Bedrock for Claude/Nova/Grok/GPT; Cloudflare Workers AI for Llama/Gemma/Kimi/Flux
-- **Broad Model Support**: Claude (Sonnet, Opus, Fable), Amazon Nova, xAI Grok, OpenAI GPT, Meta Llama, Google Gemma, Moonshot Kimi
+- **Multi-Provider**: AWS Bedrock for Ergo/Claude/Nova/Grok/GPT; Cloudflare Workers AI for Llama/Gemma/Kimi/Flux
+- **Broad Model Support**: Amazon Ergo (default), Claude (Sonnet, Opus, Fable), Amazon Nova, xAI Grok, OpenAI GPT, Meta Llama, Google Gemma, Moonshot Kimi
 - **Three Backends**: Bedrock Converse API, Bedrock Mantle (OpenAI Responses API), Cloudflare Workers AI (OpenAI Chat Completions API)
 - **Asynchronous Processing**: Handles Alexa's timeout constraints with SQS queue management
 - **Image Generation**: Create images with Cloudflare Flux Schnell
@@ -72,6 +72,7 @@ Enable model access in the [AWS Bedrock console](https://console.aws.amazon.com/
 
 | Provider | Model ID | Alias | API |
 |----------|----------|-------|-----|
+| **Amazon** | `us.amazon.ergo-1.0` | `ergo` (default) | Bedrock Converse |
 | **Anthropic** | `us.anthropic.claude-sonnet-5` | `sonnet` | Bedrock Converse |
 | **Anthropic** | `us.anthropic.claude-opus-4-8` | `opus` | Bedrock Converse |
 | **Anthropic** | `us.anthropic.claude-fable-5` | `fable` | Bedrock Converse |
@@ -80,7 +81,7 @@ Enable model access in the [AWS Bedrock console](https://console.aws.amazon.com/
 | **xAI** | `xai.grok-4.3` | `grok` | Bedrock Mantle (`us-west-2`) |
 | **OpenAI** | `openai.gpt-5.5` | `gpt` | Bedrock Mantle (`us-east-1`) |
 
-Claude and Nova models use the [Bedrock Converse API](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html) with cross-region inference profiles. Grok and GPT use the Bedrock Mantle OpenAI-compatible Responses API — each is region-locked so the client maintains one SigV4-signed connection per region.
+Ergo, Claude and Nova models use the [Bedrock Converse API](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html) with cross-region inference profiles. Grok and GPT use the Bedrock Mantle OpenAI-compatible Responses API — each is region-locked so the client maintains one SigV4-signed connection per region.
 
 #### Cloudflare Workers AI (`CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_KEY` required)
 
@@ -115,7 +116,7 @@ Translation uses Claude Sonnet via a system prompt — no separate model alias n
 
 | Intent | Example Phrases | Description |
 |--------|----------------|-------------|
-| **Model** | "model sonnet"<br>"model grok"<br>"model nova pro" | Switch to any supported model alias |
+| **Model** | "model ergo"<br>"model sonnet"<br>"model grok"<br>"model nova pro" | Switch to any supported model alias |
 
 ### Image Generation
 
@@ -238,7 +239,7 @@ aws configure
 
 2. **Enable Bedrock Model Access**
    - In the AWS Console, go to Bedrock → Model access
-   - Enable: Claude Sonnet/Opus/Fable, Nova Lite/Pro, Grok, GPT
+   - Enable: Amazon Ergo, Claude Sonnet/Opus/Fable, Nova Lite/Pro, Grok, GPT
 
 3. **Build and Deploy**
 
@@ -287,7 +288,7 @@ User: "Alexa, open my assistant"
 Alexa: "Hi, let's begin our conversation!"
 
 User: "Question what is machine learning?"
-Alexa: [Claude Sonnet responds]
+Alexa: [Amazon Ergo responds]
 
 User: "Model grok"
 Alexa: "Ok"
@@ -308,10 +309,10 @@ Alexa: "Image generated and uploaded to S3"
 ### Model Management
 ```
 User: "Model which"
-Alexa: "I am using the text-model sonnet and image-model nova canvas"
+Alexa: "I am using the text-model ergo and image-model nova canvas"
 
 User: "Model available"
-Alexa: "The available chat models are: sonnet, opus, fable, nova, nova pro, grok, gpt, llama, gemma, kimi"
+Alexa: "The available chat models are: ergo, sonnet, opus, fable, nova, nova pro, grok, gpt, llama, gemma, kimi"
 ```
 
 ### Animal Guessing Game
@@ -406,7 +407,7 @@ All donations are appreciated!
 ## Acknowledgments
 
 - Anthropic for Claude models
-- Amazon for Nova models and the Bedrock platform
+- Amazon for Ergo and Nova models and the Bedrock platform
 - xAI for Grok
 - OpenAI for GPT
 - Meta for Llama

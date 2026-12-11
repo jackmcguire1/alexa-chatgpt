@@ -47,3 +47,16 @@ func TestTextGenerationNilBedrock(t *testing.T) {
 	_, err := c.TextGeneration(context.Background(), "steve", CHAT_MODEL_SONNET)
 	assert.Error(t, err)
 }
+
+func TestTextGenerationErgoUsesBedrockProfile(t *testing.T) {
+	RegisterAvailableClients(false)
+	mockBedrock := &mockBedrockAPI{}
+	mockBedrock.On("GenerateContent", mock.Anything, mock.Anything, GenerateOptions{Model: "us.amazon.ergo-1.0"}).
+		Return(&GenerateResponse{Content: "hello"}, nil)
+
+	c := Client{&Resources{BedrockAPI: mockBedrock}}
+	resp, err := c.TextGeneration(context.Background(), "steve", CHAT_MODEL_ERGO)
+	assert.NoError(t, err)
+	assert.Equal(t, "hello", resp)
+	mockBedrock.AssertExpectations(t)
+}
